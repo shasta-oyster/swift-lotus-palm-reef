@@ -1,8 +1,8 @@
 export const site = {
   name: "Big Booty Donuts",
-  tagline: "Donuts for grownups.",
+  tagline: "A big booty, and a better donut.",
   description:
-    "Portland donuts made from scratch since 2012. Eighteen-hour brioche, vegan cake donuts, and old-fashioneds — no artificial flavors, oils, or preservatives.",
+    "Portland donuts with a big booty, made from scratch since 2012. Eighteen-hour brioche, vegan cake, and old-fashioneds — generous, and free of artificial flavors, oils, or preservatives.",
   email: {
     info: "info@bigbootydonuts.com",
     orders: "orders@bigbootydonuts.com",
@@ -164,9 +164,9 @@ export const flavors: Flavor[] = [
 
 export const pillars = [
   {
-    title: "Gourmet Donuts",
+    title: "A Big Booty",
     image: "/images/icon-gourmet.png",
-    text: "Eighteen-hour brioche, craggy old-fashioneds, and vegan cake. Fresh herbs, fruit, spice, and liquor — not a shortcut in the building.",
+    text: "Eighteen-hour brioche, craggy old-fashioneds, and vegan cake. Generous by design. Not a shortcut in the building.",
   },
   {
     title: "Party People",

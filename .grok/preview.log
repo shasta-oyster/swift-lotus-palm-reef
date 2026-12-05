@@ -25,3 +25,30 @@
 
 ┃ Local    http://127.0.0.1:8081/
 
+
+> preview
+> node scripts/with-app-env.mjs astro preview --host 127.0.0.1 --port 8081
+
+
+ astro  v5.18.2 ready in 14 ms
+
+┃ Local    http://127.0.0.1:8081/
+
+
+> preview
+> node scripts/with-app-env.mjs astro preview --host 127.0.0.1 --port 8081
+
+
+ astro  v5.18.2 ready in 12 ms
+
+┃ Local    http://127.0.0.1:8081/
+
+
+> preview
+> node scripts/with-app-env.mjs astro preview --host 127.0.0.1 --port 8081
+
+
+ astro  v5.18.2 ready in 12 ms
+
+┃ Local    http://127.0.0.1:8081/
+
