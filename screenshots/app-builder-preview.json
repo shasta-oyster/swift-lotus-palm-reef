@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Big Booty Donuts — Donuts for grownups",
+      "hasCanvas": false,
+      "bodyTextLen": 2085,
+      "bodyTextHash": "ab24d7b7444fbc507558a8b10e35ca86c9b1de68c58d06f0abe6a3f84635edb8",
+      "bodyTextPrefix": "Skip to content DONUTS FOR GROWNUPS · MADE IN PORTLAND SINCE 201",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Big Booty Donuts — Donuts for grownups",
+      "hasCanvas": false,
+      "bodyTextLen": 2045,
+      "bodyTextHash": "f46b2714a7e38bb78f3d3a2629411a594a9653a5e36ebf82eb559f24d32fc74a",
+      "bodyTextPrefix": "Skip to content DONUTS FOR GROWNUPS · MADE IN PORTLAND SINCE 201",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}

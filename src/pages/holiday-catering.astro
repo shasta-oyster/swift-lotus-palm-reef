@@ -1,0 +1,128 @@
+---
+import Base from "../layouts/Base.astro";
+import { cateringPackages, cateringTiers, locations, site } from "../data/site";
+---
+
+<Base title="Holiday catering" description="Holiday donut catering in Portland. Pickup at three shops or delivery within 15 miles.">
+  <header class="page-hero">
+    <div class="wrap">
+      <p class="kicker">Holiday catering</p>
+      <h1>Brioche, holiday flavors, coffee by the gallon.</h1>
+      <p class="lede">Feeding 10 or 100? Ready for pickup, or delivered anywhere in Portland within about 15 miles. 48 hours’ lead time. Over $500, a 50% deposit locks the date — arrange that with the orders desk, not on this page.</p>
+      <div class="btn-row" style="justify-content:flex-start;margin-top:16px">
+        <a class="btn" href="#build">Start a catering order</a>
+        <a class="btn ghost" href="#packages">See packages</a>
+      </div>
+    </div>
+  </header>
+  <section class="section tight">
+    <div class="wrap grid-3">
+      <article class="card"><div class="pad"><h2>48 hours</h2><p>Order lead time.</p></div></article>
+      <article class="card"><div class="pad"><h2>3 shops</h2><p>Flagship, Division, South Waterfront. The airport kiosk doesn’t do catering pickup.</p></div></article>
+      <article class="card"><div class="pad"><h2>Metro delivery</h2><p>Up to a 15 mile radius, for a fee. Pickup is free.</p></div></article>
+    </div>
+  </section>
+  <section class="section cream" id="build">
+    <div class="wrap split">
+      <div>
+        <h2>How many are we feeding?</h2>
+        <p>Pick a headcount. Tweak anything in the note.</p>
+        <div class="tier-switch" role="tablist">
+          {cateringTiers.map((tier, index) => (
+            <button type="button" data-tier={tier.id} aria-pressed={index === 0 ? "true" : "false"}>{tier.label}</button>
+          ))}
+        </div>
+        <div id="tier-panel" class="card"><div class="pad" id="tier-body"></div></div>
+      </div>
+      <form class="form" id="cater-form">
+        <h2 style="margin:0">Send this order</h2>
+        <label>Name <input name="name" required /></label>
+        <label>Email <input name="email" type="email" required /></label>
+        <label>Phone <input name="phone" type="tel" /></label>
+        <label>Date <input name="date" type="date" required /></label>
+        <label>Pickup shop or delivery address
+          <select name="where">
+            {locations.filter((shop) => shop.area !== "PDX").map((shop) => (
+              <option value={`Pickup — ${shop.name}`}>{shop.name}</option>
+            ))}
+            <option value="Delivery within 15 miles">Delivery within 15 miles</option>
+          </select>
+        </label>
+        <label>Notes <textarea name="notes" placeholder="Flavors to swap, vegan dozen, a name for the card."></textarea></label>
+        <button class="btn" type="submit">Email this order</button>
+        <p class="hint">Opens mail to {site.email.orders} with the package you picked. This page does not charge a card.</p>
+      </form>
+    </div>
+  </section>
+  <section class="section" id="packages">
+    <div class="wrap">
+      <h2>Donut packages</h2>
+      <p>Holiday flavors plus the classic lineup. Flavor and allergen cards are included.</p>
+      <div class="grid-3">
+        {cateringPackages.map((pkg) => (
+          <article class="card">
+            <div class="pad">
+              {pkg.tag ? <span class="tag">{pkg.tag}</span> : null}
+              <h3>{pkg.name}</h3>
+              <div class="price">${pkg.price}</div>
+              <p>{pkg.detail}</p>
+              <p>{pkg.serves}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+      <h2 style="margin-top:36px">This season’s lineup</h2>
+      <div class="grid-2">
+        <div>
+          <h3>Holiday flavors</h3>
+          <ul>
+            <li>Cranberry Pistachio</li>
+            <li>Chocolate Almond Ganache</li>
+            <li>Gingerbread Old-Fashioned</li>
+            <li>Chocolate Orange Cake (v)</li>
+            <li>Holiday Party Cake (v)</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Classic lineup</h3>
+          <ul>
+            <li>Apple Cider Fritter</li>
+            <li>The O.G.</li>
+            <li>Blueberry Bourbon Basil</li>
+            <li>Buttermilk Old-Fashioned</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+<script define:vars={{ tiers: cateringTiers }}>
+  const body = document.querySelector("#tier-body");
+  const buttons = document.querySelectorAll("[data-tier]");
+  const money = (n) => `$${n}`;
+  let active = tiers[0];
+  const render = () => {
+    const total = active.lines.reduce((sum, line) => sum + line.price, 0);
+    body.innerHTML = `<p>Suggested order for ${active.people}</p>` +
+      active.lines.map((line) => `<div class="line"><div><strong>${line.name}</strong><div>${line.detail}</div></div><div>${money(line.price)}</div></div>`).join("") +
+      `<div class="total"><span>Estimated total</span><span class="price">${money(total)}</span></div>` +
+      `<p>Add delivery within 15 miles for a fee, or pick up for free.${total >= 500 ? " Over $500: 50% deposit locks your date." : ""}</p>`;
+  };
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      active = tiers.find((tier) => tier.id === button.getAttribute("data-tier")) || tiers[0];
+      buttons.forEach((other) => other.setAttribute("aria-pressed", other === button ? "true" : "false"));
+      render();
+    });
+  });
+  render();
+  const form = document.querySelector("#cater-form");
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const lines = active.lines.map((line) => `- ${line.name} ($${line.price})`).join("\n");
+    const total = active.lines.reduce((sum, line) => sum + line.price, 0);
+    const text = `Holiday catering for ${active.people}\n${lines}\nEstimated total: $${total}\n\nWhere: ${data.get("where")}\nDate: ${data.get("date")}\nPhone: ${data.get("phone")}\n\n${data.get("notes")}\n\n— ${data.get("name")}\n${data.get("email")}`;
+    window.location.href = `mailto:orders@bigbootydonuts.com?subject=${encodeURIComponent("Holiday catering — " + data.get("name"))}&body=${encodeURIComponent(text)}`;
+  });
+</script>

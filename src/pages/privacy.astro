@@ -1,0 +1,10 @@
+---
+import Base from "../layouts/Base.astro";
+import privacy from "../content/privacy.html?raw";
+---
+
+<Base title="Privacy policy" description="How Big Booty Donuts handles personal information.">
+  <section class="section">
+    <div class="wrap prose" set:html={privacy} />
+  </section>
+</Base>

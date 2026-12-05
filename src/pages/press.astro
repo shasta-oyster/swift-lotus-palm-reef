@@ -1,0 +1,45 @@
+---
+import Base from "../layouts/Base.astro";
+import { awards, press } from "../data/site";
+---
+
+<Base title="Press + awards" description="Big Booty Donuts in USA Today, Bon Appétit, Vogue, The Oregonian, and beyond.">
+  <header class="page-hero">
+    <div class="wrap">
+      <p class="kicker">Press + awards</p>
+      <h1>They keep writing about the donuts.</h1>
+      <p class="lede">A decade of other people trying to describe an 18-hour brioche. Quotes are theirs. The glaze is ours.</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="wrap">
+      <h2>Awards</h2>
+      <div class="grid-3" style="margin: 18px 0 42px">
+        {awards.map((award) => (
+          <article class="card">
+            <div class="pad" style="display:grid;place-items:center;min-height:160px;background:var(--cream)">
+              <img src={award.image} alt={award.name} style="max-height:120px;width:auto" />
+            </div>
+            <div class="pad">
+              <h3>{award.name}</h3>
+              <p>{award.detail}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+      <h2>Press</h2>
+      <div class="grid-2" style="margin-top:18px">
+        {press.map((item) => (
+          <article class="quote">
+            <p>“{item.quote.replace(/^["“]|["”]$/g, "")}”</p>
+            <strong>{item.outlet}</strong>
+            <div style="color:var(--muted)">{item.date}</div>
+            {item.href ? (
+              <p><a href={item.href} target="_blank" rel="noopener">Continue reading</a></p>
+            ) : null}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

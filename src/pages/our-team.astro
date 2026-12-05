@@ -1,0 +1,37 @@
+---
+import Base from "../layouts/Base.astro";
+import { team } from "../data/site";
+---
+
+<Base title="Our team" description="The people who run Big Booty Donuts.">
+  <header class="page-hero">
+    <div class="wrap">
+      <p class="kicker">Our team</p>
+      <h1>The people behind the case.</h1>
+      <p class="lede">From the fryer at 3am to the airport kiosk. Hungry to do great things is the actual job description.</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="wrap wide team-grid">
+      {team.map((person) => (
+        <article class="person">
+          <img src={person.image} alt={person.name} />
+          <div class="pad">
+            <h2>{person.name}</h2>
+            <p>{person.role}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section class="section cream">
+    <div class="wrap split">
+      <img src="/images/join-team.png" alt="Illustrated Big Booty characters inviting you to join the team" />
+      <div>
+        <h2>Join the donut party.</h2>
+        <p>Kind people, thoughtful collabs, stellar hospitality. The donuts are the loud part. The crew is why they stay good.</p>
+        <a class="btn" href="/careers">Now hiring</a>
+      </div>
+    </div>
+  </section>
+</Base>

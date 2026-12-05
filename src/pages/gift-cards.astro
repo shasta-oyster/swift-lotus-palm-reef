@@ -1,0 +1,34 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../data/site";
+---
+
+<Base title="Gift cards" description="Give the gift of Big Booty Donuts.">
+  <header class="page-hero">
+    <div class="wrap">
+      <p class="kicker">Gift cards</p>
+      <h1>Give the gift of Big Booty.</h1>
+      <p class="lede">Reloadable physical gift certificates are sold at every shop. E-gift cards that spend on the shipping site are a different thing — they don’t work at the register.</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="wrap grid-2">
+      <article class="card">
+        <img class="shot" src="/images/enamel-pin.jpg" alt="Big Booty donut stack enamel pin" />
+        <div class="pad">
+          <h2>In the shops</h2>
+          <p>Pick up a physical gift certificate at Jefferson, Division, South Waterfront, or the airport. Reloadable, and it works on donuts and coffee at the counter.</p>
+          <a class="btn" href="/locations">Find a shop</a>
+        </div>
+      </article>
+      <article class="card">
+        <img class="shot" src="/images/gift-choose.jpg" alt="Choose your own Big Booty gift" />
+        <div class="pad">
+          <h2>For someone out of town</h2>
+          <p>Choose Your Own Adventure is an e-gift card for the shipping menu. If you need retail-shop credit instead, write the team and they’ll sort the right card.</p>
+          <a class="btn ghost" href={`mailto:${site.email.orders}?subject=${encodeURIComponent("Gift cards")}`}>Ask orders@</a>
+        </div>
+      </article>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,120 @@
+---
+import Base from "../layouts/Base.astro";
+import { flavors, pillars, pressLogos, shippable, site } from "../data/site";
+
+const best = [
+  "chocolate-orange",
+  "chocolate-bergamot",
+  "cranberry-pistakio",
+  "chocolate-peppermint-tree",
+  "blueberry-bourbon-basil",
+  "apple-cider-fritter",
+]
+  .map((slug) => flavors.find((flavor) => flavor.slug === slug))
+  .filter((flavor) => flavor !== undefined);
+---
+
+<Base>
+  <section class="hero" style="background-image:url('/images/hero-box.jpg')">
+    <div class="hero-inner">
+      <img class="wordmark" src="/images/wordmark.png" alt="Donuts for grownups" />
+      <div class="hero-actions">
+        <a class="btn" href={site.toast} target="_blank" rel="noopener">Pick-up</a>
+        <a class="btn alt" href="/order">Delivery</a>
+        <a class="btn alt" href="/shipping">Shipping</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="marquee" aria-label="Featured in">
+    <p>Featured in</p>
+    <div class="marquee-track">
+      {[...pressLogos, ...pressLogos].map((logo) => (
+        <img src={logo.image} alt={logo.name} />
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap wide">
+      <h2 class="kicker">This is how we donut.</h2>
+      <div class="pillars">
+        {pillars.map((pillar) => (
+          <article class="pillar">
+            <img src={pillar.image} alt="" />
+            <h3>{pillar.title}</h3>
+            <p>{pillar.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section cream">
+    <div class="wrap split">
+      <div class="frame">
+        <img src="/images/flavorful.png" alt="A Big Booty baker finishing donuts in the Portland kitchen" />
+      </div>
+      <div>
+        <p class="kicker">Since 2012</p>
+        <h2>Quality in every step</h2>
+        <p class="lede">Reimagining what the flavorful future looks like. Fresh herbs, fruit, spice, and the occasional liquor — unlike anything a donut had been asked to do.</p>
+        <p><a class="btn" href="/our-story">Our story</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="donut-case" aria-label="Best of Big Booty">
+    <div class="donut-grid">
+      {best.map((flavor) => (
+        <article class="donut-tile">
+          <img src={flavor.image} alt="" />
+          <div class="donut-meta">
+            <h2>{flavor.name}{flavor.vegan ? " (v)" : ""}</h2>
+            <a href={`/donuts/${flavor.slug}`}>Learn more</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section cream">
+    <div class="wrap wide">
+      <h2 class="kicker">Share the Big Booty experience.</h2>
+      <div class="grid-3">
+        {shippable.map((item) => (
+          <article class="card">
+            <img class="shot" src={item.image} alt="" />
+            <div class="pad">
+              <h3>{item.name}</h3>
+              <p>{item.text}</p>
+              <a href={item.href}>Get it here</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="banner-cta" style="background-image:url('/images/locations-banner.jpg')">
+    <div class="veil"></div>
+    <div class="wrap">
+      <h2 class="kicker">Where to find us</h2>
+      <p>Goose Hollow, Division, South Waterfront, and PDX.</p>
+      <a class="btn" href="/locations">View locations</a>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap" style="text-align:center">
+      <h2 class="kicker">Follow us</h2>
+      <p><a href={site.social.instagram}>@bigbootydonuts</a></p>
+    </div>
+    <div class="insta">
+      <a href={site.social.instagram}><img src="/images/brioche.jpg" alt="Rolling brioche dough" /></a>
+      <a href={site.social.instagram}><img src="/images/creme.jpg" alt="Crème brûlée donuts" /></a>
+      <a href={site.social.instagram}><img src="/images/kids.jpg" alt="Kids eating Big Booty donuts outside a shop" /></a>
+      <a href={site.social.instagram}><img src="/images/puppy.jpg" alt="A Dalmatian puppy with paws on a Big Booty box" /></a>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,76 @@
+---
+import Base from "../layouts/Base.astro";
+import { partners } from "../data/site";
+---
+
+<Base title="Our story" description="Donuts for grownups. Big Booty has made donuts in Portland since 2012.">
+  <header class="page-hero">
+    <div class="wrap">
+      <p class="kicker">Our story</p>
+      <h1>Donuts for grownups.</h1>
+      <p class="lede">Since 2012, Big Booty has made donuts in Portland with fresh herbs, spices, fruits, and liquors in combinations a donut hadn’t been through before. The flavors follow the city: adventurous, collaborative, and meant for grownups and not-so-grownups alike.</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <h2>It’s a donut party every day.</h2>
+        <p>From the signature 18-hour brioche, to buttermilk old-fashioneds, to vegan cake donuts, every flavor is built to take your tastebuds to the disco.</p>
+        <p><a class="btn" href="/menu">View the menu</a></p>
+      </div>
+      <div class="frame">
+        <img src="/images/hero-box.jpg" alt="Box of assorted Big Booty donuts in Portland" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section cream">
+    <div class="wrap split">
+      <div class="frame">
+        <img src="/images/team-counter.jpg" alt="Smiling Big Booty team behind the counter" />
+      </div>
+      <div>
+        <h2>Together, we’re better.</h2>
+        <p>Fans, friends, team, and partners are culinary risk-takers and champions for quality. Donuts bring people together. The room is intentional: a diverse, equitable place for every person who walks through the door.</p>
+        <p><strong>No hate, no drama, only donuts.</strong></p>
+        <p><a class="btn ghost" href="/our-team">Meet the team</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Good company makes good donuts.</h2>
+      <p class="lede">Quality starts with who Big Booty works with. Partnerships with purpose, Oregon makers in the dough, the glaze, and the cup.</p>
+      <div class="grid-3" style="margin-top:22px">
+        {partners.map((partner) => (
+          <article class="card">
+            <div class="pad" style="min-height:160px;display:grid;place-items:center;background:#003e50">
+              <img src={partner.image} alt={`${partner.name} logo`} style="max-height:72px;width:auto" />
+            </div>
+            <div class="pad">
+              <span class="tag">{partner.where}</span>
+              <h3>{partner.name}</h3>
+              <p>{partner.text}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section navy">
+    <div class="wrap split">
+      <div>
+        <h2>Walk in. Let it melt.</h2>
+        <p class="lede">The mission is a beautiful room, stellar hospitality, and the best donut you’ve tasted. The kitchen owns that from the first mix to the last glaze.</p>
+        <p><a class="btn" href="/press">Press + awards</a></p>
+      </div>
+      <div class="grid-2">
+        <img src="/images/baker.jpg" alt="A baker at the fryer" />
+        <img src="/images/brioche.jpg" alt="Brioche dough being rolled by hand" />
+      </div>
+    </div>
+  </section>
+</Base>

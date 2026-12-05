@@ -1,0 +1,10 @@
+---
+import Base from "../layouts/Base.astro";
+import terms from "../content/terms.html?raw";
+---
+
+<Base title="Terms of service" description="Terms for using the Big Booty Donuts website.">
+  <section class="section">
+    <div class="wrap prose" set:html={terms} />
+  </section>
+</Base>

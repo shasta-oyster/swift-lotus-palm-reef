@@ -1,0 +1,55 @@
+---
+import Logo from "./Logo.astro";
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const current = (href: string) => (path === href ? "page" : undefined);
+const inGroup = (hrefs: string[]) => hrefs.some((href) => path === href || path.startsWith(href + "/"));
+---
+
+<div class="announce">
+  Donuts for grownups · Made in Portland since 2012 · <a href="/shipping">Shipping nationwide</a>
+</div>
+<header class="header">
+  <div class="header-inner">
+    <a class="logo" href="/" aria-label="Big Booty Donuts home">
+      <Logo />
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      Menu
+    </button>
+    <nav id="site-nav" class="nav" aria-label="Primary">
+      <div class="nav-drop">
+        <span>Order</span>
+        <div class="nav-panel">
+          <a href="/order" aria-current={current("/order")}>How to order</a>
+          <a href="/menu" aria-current={current("/menu")}>Donut menu</a>
+          <a href="/holiday-catering" aria-current={current("/holiday-catering")}>Holiday catering</a>
+          <a href="/corporate" aria-current={current("/corporate")}>Corporate orders</a>
+          <a href="/gift-cards" aria-current={current("/gift-cards")}>Gift cards</a>
+          <a href="/shipping" aria-current={current("/shipping")}>Shipping</a>
+        </div>
+      </div>
+      <a href="/menu" aria-current={current("/menu")}>Menu</a>
+      <div class="nav-drop">
+        <span>About</span>
+        <div class="nav-panel">
+          <a href="/our-story" aria-current={current("/our-story")}>Our story</a>
+          <a href="/our-team" aria-current={current("/our-team")}>Our team</a>
+          <a href="/blog" aria-current={inGroup(["/blog"]) ? "page" : undefined}>Blog</a>
+          <a href="/press" aria-current={current("/press")}>Press + awards</a>
+          <a href="/careers" aria-current={current("/careers")}>Now hiring</a>
+        </div>
+      </div>
+      <a href="/locations" aria-current={current("/locations")}>Locations</a>
+      <a href="/contact" aria-current={current("/contact")}>Contact</a>
+      <a class="order-link" href="/order">Order now</a>
+    </nav>
+  </div>
+</header>
+<script>
+  const btn = document.querySelector(".menu-toggle");
+  const nav = document.querySelector("#site-nav");
+  btn?.addEventListener("click", () => {
+    const open = nav?.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+</script>

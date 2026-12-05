@@ -1,0 +1,51 @@
+---
+import Base from "../layouts/Base.astro";
+import { flavors } from "../data/site";
+const styles = ["All", "Brioche", "Old-fashioned", "Cake"] as const;
+---
+
+<Base title="Menu" description="Big Booty Donuts flavors: 18-hour brioche, old-fashioneds, and vegan cake donuts.">
+  <header class="page-hero">
+    <div class="wrap">
+      <p class="kicker">The case</p>
+      <h1>Donuts</h1>
+      <p class="lede">Three styles, fried and glazed the morning you eat them. Cake donuts are vegan. Nothing in the case is gluten-free. Seasonal flavors rotate — ask the shop what’s on today.</p>
+    </div>
+  </header>
+  <section class="section" style="padding-top:12px">
+    <div class="wrap wide">
+      <div class="filters" role="toolbar" aria-label="Filter by style">
+        {styles.map((style) => (
+          <button type="button" data-style={style} aria-pressed={style === "All" ? "true" : "false"}>{style}</button>
+        ))}
+      </div>
+      <div class="grid-3" id="flavor-grid">
+        {flavors.map((flavor) => (
+          <article class="card" id={flavor.slug} data-style={flavor.style}>
+            <img class="shot" src={flavor.image} alt={flavor.name} />
+            <div class="pad">
+              <span class="tag">{flavor.vegan ? "Vegan cake" : flavor.style}{flavor.seasonal ? ` · ${flavor.seasonal}` : ""}</span>
+              <h2>{flavor.name}</h2>
+              <p>{flavor.blurb}</p>
+              <a href={`/donuts/${flavor.slug}`}>Learn more</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+<script>
+  const buttons = document.querySelectorAll(".filters button");
+  const cards = document.querySelectorAll("#flavor-grid article");
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const style = button.getAttribute("data-style");
+      buttons.forEach((other) => other.setAttribute("aria-pressed", other === button ? "true" : "false"));
+      cards.forEach((card) => {
+        const show = style === "All" || card.getAttribute("data-style") === style;
+        card.toggleAttribute("hidden", !show);
+      });
+    });
+  });
+</script>

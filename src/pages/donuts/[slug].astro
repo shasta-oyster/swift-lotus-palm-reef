@@ -1,0 +1,51 @@
+---
+import Base from "../../layouts/Base.astro";
+import { flavors, site } from "../../data/site";
+
+export function getStaticPaths() {
+  return flavors.map((flavor) => ({
+    params: { slug: flavor.slug },
+    props: { flavor },
+  }));
+}
+
+const { flavor } = Astro.props;
+const more = flavors.filter((item) => item.slug !== flavor.slug).slice(0, 3);
+---
+
+<Base title={flavor.name} description={flavor.blurb}>
+  <article class="section" style="padding-top:36px">
+    <div class="wrap split">
+      <div class="donut-stage">
+        <img src={flavor.image} alt={flavor.name} />
+      </div>
+      <div>
+        <p class="kicker">{flavor.vegan ? "Vegan cake" : flavor.style}</p>
+        <h1>{flavor.name}</h1>
+        {flavor.seasonal ? <p class="tag">{flavor.seasonal}</p> : null}
+        <p class="lede">{flavor.blurb}</p>
+        <p>Fried and glazed the morning it is sold. No artificial flavors, oils, or preservatives. Ask the shop what’s in the case today — seasonal flavors rotate.</p>
+        <div class="btn-row" style="justify-content:flex-start">
+          <a class="btn" href={site.toast} target="_blank" rel="noopener">Order pickup</a>
+          <a class="btn ghost" href="/menu">All donuts</a>
+        </div>
+      </div>
+    </div>
+  </article>
+  <section class="section cream">
+    <div class="wrap">
+      <h2>More from the case</h2>
+      <div class="donut-grid" style="margin-top:18px">
+        {more.map((item) => (
+          <article class="donut-tile">
+            <img src={item.image} alt="" />
+            <div class="donut-meta">
+              <h3>{item.name}</h3>
+              <a href={`/donuts/${item.slug}`}>Learn more</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

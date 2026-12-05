@@ -1,0 +1,28 @@
+---
+import Base from "../../layouts/Base.astro";
+import { posts } from "../../data/site";
+---
+
+<Base title="Blog" description="Stories, flavor drops, and collabs from Big Booty Donuts.">
+  <header class="page-hero">
+    <div class="wrap">
+      <p class="kicker">Blog</p>
+      <h1>Behind the glaze.</h1>
+      <p class="lede">Flavor drops, collabs, and the long way from a Portland kitchen to wherever the donuts ended up.</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="wrap grid-3">
+      {posts.map((post) => (
+        <a class="card" href={`/blog/${post.slug}`}>
+          <img class="shot" src={post.image} alt="" />
+          <div class="pad">
+            <span class="tag">{post.date}</span>
+            <h2>{post.title}</h2>
+            <p>{post.excerpt}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>

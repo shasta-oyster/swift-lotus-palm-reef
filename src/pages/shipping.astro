@@ -1,0 +1,29 @@
+---
+import Base from "../layouts/Base.astro";
+import { faqs, site } from "../data/site";
+const shipping = faqs.filter((item) => item.group === "Shipping");
+---
+
+<Base title="Shipping" description="Big Booty ships donuts nationwide. Flat-rate shipping, free over $75.">
+  <header class="page-hero">
+    <div class="wrap">
+      <p class="kicker">Shipping</p>
+      <h1>Portland donuts, on a truck.</h1>
+      <p class="lede">A selection of the case ships nationwide with UPS and FedEx. One to two business days after it leaves. Flat $28.96, free over $75. Not to P.O. boxes, territories, or overseas military addresses.</p>
+      <p><a class="btn" href={`mailto:${site.email.shipping}?subject=${encodeURIComponent("Shipping order")}`}>Email shipping@</a></p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="wrap split">
+      <img src="/images/donut-stack.png" alt="Stacked Big Booty donuts ready to ship" />
+      <div class="faq">
+        {shipping.map((item) => (
+          <details>
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

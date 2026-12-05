@@ -1,0 +1,60 @@
+---
+import Base from "../layouts/Base.astro";
+import { locations, site } from "../data/site";
+---
+
+<Base title="Order" description="Pick up Big Booty Donuts, get them delivered in Portland, or ship a box nationwide.">
+  <header class="page-hero">
+    <div class="wrap">
+      <p class="kicker">Order now</p>
+      <h1>Pick-up, delivery, or a box in the mail.</h1>
+      <p class="lede">The shops fry in the morning. Pickup runs through Toast. Shipping is its own program, with a 72-hour lead time on big local orders.</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="wrap grid-3">
+      <article class="card">
+        <img class="shot" src="/images/hero-box.jpg" alt="An assorted box of Big Booty donuts" />
+        <div class="pad">
+          <h2>Pick-up</h2>
+          <p>Order ahead for the Portland shops. Walk in if the case still looks good — it goes fast on weekends.</p>
+          <a class="btn" href={site.toast} target="_blank" rel="noopener">Order pickup on Toast</a>
+        </div>
+      </article>
+      <article class="card">
+        <img class="shot" src="/images/team-counter.jpg" alt="The Big Booty team behind the counter" />
+        <div class="pad">
+          <h2>Delivery</h2>
+          <p>Portland delivery is on Uber Eats, DoorDash, and Grubhub. Search Big Booty Donuts and pick the shop closest to you.</p>
+          <a class="btn ghost" href="/locations">See the shops</a>
+        </div>
+      </article>
+      <article class="card">
+        <img class="shot" src="/images/donut-stack.png" alt="A stack of Big Booty donuts" />
+        <div class="pad">
+          <h2>Shipping</h2>
+          <p>Nationwide, 1–2 business days after it leaves Portland. Flat $28.96, free over $75. Not to P.O. boxes.</p>
+          <a class="btn ghost" href="/shipping">Shipping guide</a>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="section cream">
+    <div class="wrap">
+      <h2>Portland pickup shops</h2>
+      <div class="locations">
+        {locations.map((shop) => (
+          <article class="loc">
+            <strong>{shop.area}</strong>
+            <div>
+              <div>{shop.name}</div>
+              <p>{shop.address.join(" · ")}</p>
+            </div>
+            <a class="btn ghost" href={`tel:${shop.phone.replaceAll("-", "")}`}>{shop.phone}</a>
+          </article>
+        ))}
+      </div>
+      <p class="lede" style="margin-top:22px">Feeding a room? <a href="/holiday-catering">Build a catering order</a> or <a href="/corporate">send boxes to clients</a>. Three dozen minimum on bulk, 72 hours out. Email <a href={`mailto:${site.email.orders}`}>{site.email.orders}</a>.</p>
+    </div>
+  </section>
+</Base>

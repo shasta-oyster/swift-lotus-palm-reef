@@ -1,0 +1,47 @@
+---
+import Base from "../layouts/Base.astro";
+import { gifts, site } from "../data/site";
+---
+
+<Base title="Corporate orders" description="Send Big Booty donuts to clients and teams.">
+  <header class="page-hero">
+    <div class="wrap">
+      <p class="kicker">Corporate orders</p>
+      <h1>The tastiest gifting program you’ll meet.</h1>
+      <p class="lede">Rewarding a team or cozying up to a client. Nothing lands quite like donuts in the mail. A concierge plans the shipments, the notes, and the flavors.</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="wrap wide grid-2">
+      {gifts.map((gift) => (
+        <article class="card">
+          <img class="shot" src={gift.image} alt="" />
+          <div class="pad">
+            <h2>{gift.name}</h2>
+            <p>{gift.text}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section class="section cream">
+    <div class="wrap grid-3">
+      <article>
+        <h2>1. Planning</h2>
+        <p>Work with the corporate shipping concierge on flavors, personal notes, and addresses.</p>
+      </article>
+      <article>
+        <h2>2. Shipping</h2>
+        <p>Once the details are locked, the boxes get packed with care and handed to UPS or FedEx.</p>
+      </article>
+      <article>
+        <h2>3. Donut joy</h2>
+        <p>“Donuts arrived on time and with the note I wanted, handwritten. Excellent service.” — Melanie L.</p>
+      </article>
+    </div>
+    <div class="wrap" style="margin-top:28px">
+      <a class="btn" href={`mailto:${site.email.orders}?subject=${encodeURIComponent("Corporate gifting")}`}>Start with orders@</a>
+      <p class="lede">Ten or more boxes to different addresses: <a href={`mailto:${site.email.shipping}`}>{site.email.shipping}</a> will coordinate. Gift cards for the retail shops are a separate conversation from shipping-site e-gift cards.</p>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,45 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../data/site";
+---
+
+<Base title="Careers" description="Big Booty Donuts is hiring in Portland.">
+  <header class="page-hero">
+    <div class="wrap">
+      <p class="kicker">Now hiring</p>
+      <h1>It’s more than just donuts.</h1>
+      <p class="lede">Yes, they’re eye-crossingly good. It’s also kind people, thoughtful collaborations, stellar hospitality, and quality in every ingredient. Come join the party.</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="wrap split">
+      <img src="/images/join-team.png" alt="Join the Big Booty team" />
+      <div>
+        <h2>Portland shops</h2>
+        <p>Roles show up across the flagship, Division, South Waterfront, the airport kiosk, and production. The public job board in the old shop theme didn’t list open reqs in the dump, so the honest path is a note to the hiring inbox.</p>
+        <ul>
+          <li>Retail and hospitality on the counter</li>
+          <li>Early-morning production — the fryer starts at 3am</li>
+          <li>Airport, which means clearing security on the way to work</li>
+        </ul>
+        <form class="form" id="jobs-form">
+          <label>Name <input name="name" required /></label>
+          <label>Email <input name="email" type="email" required /></label>
+          <label>Shop or role you’re after <input name="role" required /></label>
+          <label>Why Big Booty <textarea name="why" required></textarea></label>
+          <button class="btn" type="submit">Email jobs@</button>
+          <p class="hint">Opens a message to {site.email.jobs}. Attach a resume from your mail app.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</Base>
+<script define:vars={{ jobs: site.email.jobs }}>
+  const form = document.querySelector("#jobs-form");
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const body = `Role: ${data.get("role")}\n\n${data.get("why")}\n\n— ${data.get("name")}\n${data.get("email")}`;
+    window.location.href = `mailto:${jobs}?subject=${encodeURIComponent("Job inquiry — " + data.get("name"))}&body=${encodeURIComponent(body)}`;
+  });
+</script>

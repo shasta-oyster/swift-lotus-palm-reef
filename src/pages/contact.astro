@@ -1,0 +1,89 @@
+---
+import Base from "../layouts/Base.astro";
+import { faqs, site } from "../data/site";
+const groups = [...new Set(faqs.map((item) => item.group))];
+const inboxes = [
+  ["Donut questions", site.email.info],
+  ["Large orders", site.email.orders],
+  ["Shipping", site.email.shipping],
+  ["Donations", site.email.donations],
+  ["Press", site.email.press],
+  ["Jobs", site.email.jobs],
+] as const;
+---
+
+<Base title="Contact + FAQ" description="How to reach Big Booty Donuts, and the questions the shops hear every day.">
+  <header class="page-hero">
+    <div class="wrap">
+      <p class="kicker">Contact + FAQ</p>
+      <h1>Looking for help?</h1>
+      <p class="lede">Write the inbox that matches the question. A person reads it — this site doesn’t take payment or store your message.</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <h2>Contact us</h2>
+        <div class="locations">
+          {inboxes.map(([label, email]) => (
+            <div class="loc" style="grid-template-columns:1fr auto">
+              <strong>{label}</strong>
+              <a href={`mailto:${email}`}>{email}</a>
+            </div>
+          ))}
+        </div>
+      </div>
+      <form class="form" id="contact-form">
+        <h2 style="margin:0">Write us</h2>
+        <label>Topic
+          <select name="topic" required>
+            {inboxes.map(([label, email]) => <option value={email}>{label}</option>)}
+          </select>
+        </label>
+        <label>Name <input name="name" required autocomplete="name" /></label>
+        <label>Email <input name="email" type="email" required autocomplete="email" /></label>
+        <label>Message <textarea name="message" required></textarea></label>
+        <button class="btn" type="submit">Open email</button>
+        <p class="hint">Opens your mail app addressed to the right Big Booty inbox. Nothing is sent from this page.</p>
+        <div class="form-ok" id="contact-ok">If your mail app didn’t open, email <a id="contact-fallback" href={`mailto:${site.email.info}`}>{site.email.info}</a>.</div>
+      </form>
+    </div>
+  </section>
+  <section class="section cream">
+    <div class="wrap">
+      {groups.map((group) => (
+        <div style="margin-bottom:28px">
+          <h2>{group === "Donuts" ? "About our products" : group === "Shipping" ? "Shipping guide" : "General questions"}</h2>
+          <div class="faq">
+            {faqs.filter((item) => item.group === group).map((item) => (
+              <details>
+                <summary>{item.q}</summary>
+                <p>{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>
+<script>
+  const form = document.querySelector("#contact-form");
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const to = String(data.get("topic") || "");
+    const name = String(data.get("name") || "");
+    const email = String(data.get("email") || "");
+    const message = String(data.get("message") || "");
+    const href = `mailto:${to}?subject=${encodeURIComponent("Big Booty website — " + name)}&body=${encodeURIComponent(`${message}\n\n— ${name}\n${email}`)}`;
+    const ok = document.querySelector("#contact-ok");
+    const fallback = document.querySelector("#contact-fallback");
+    if (ok instanceof HTMLElement) ok.style.display = "block";
+    if (fallback instanceof HTMLAnchorElement) {
+      fallback.href = href;
+      fallback.textContent = to;
+    }
+    window.location.href = href;
+  });
+</script>

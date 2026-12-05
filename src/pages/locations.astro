@@ -1,0 +1,39 @@
+---
+import Base from "../layouts/Base.astro";
+import { locations } from "../data/site";
+---
+
+<Base title="Locations" description="Big Booty Donuts on SW Jefferson, SE Division, South Waterfront, and at PDX.">
+  <header class="page-hero">
+    <div class="wrap">
+      <p class="kicker">Locations</p>
+      <h1>Four ways to get a donut in Portland.</h1>
+      <p class="lede">Whether you’re local and grabbing one on the way somewhere, or you flew in and want the real thing before your connection — this is where the case is.</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="wrap locations">
+      {locations.map((shop) => (
+        <article class="loc">
+          <div>
+            <span class="tag">{shop.area}</span>
+            <strong style="display:block;margin-top:8px">{shop.name}</strong>
+          </div>
+          <div>
+            {shop.address.map((line) => <div>{line}</div>)}
+            <p>{shop.note}</p>
+            <a class="phone" href={`tel:${shop.phone.replaceAll("-", "")}`}>{shop.phone}</a>
+          </div>
+          <a class="btn ghost" href={shop.maps} target="_blank" rel="noopener">Directions</a>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section class="banner-cta" style="background-image:url('/images/kids.jpg')">
+    <div class="veil"></div>
+    <div class="wrap">
+      <h2>Hours live on the door and on the map pin.</h2>
+      <p>They shift with the season and with airport operations. Call the shop or open directions before you cross town.</p>
+    </div>
+  </section>
+</Base>

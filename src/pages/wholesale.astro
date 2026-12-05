@@ -1,0 +1,39 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../data/site";
+---
+
+<Base title="Wholesale" description="Big Booty donuts for coffee shops, events, and grab-and-go.">
+  <header class="page-hero">
+    <div class="wrap">
+      <p class="kicker">Wholesale</p>
+      <h1>The real deal, in your case.</h1>
+      <p class="lede">Full-sized donuts, crafted to travel. A fit for coffee shops, events, and party favors — grab-and-go that still tastes like the Jefferson Street shop.</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="wrap split">
+      <img src="/images/hero-box.jpg" alt="Assorted Big Booty donuts" />
+      <form class="form" id="wholesale-form">
+        <h2 style="margin:0">Start a wholesale account</h2>
+        <label>Business <input name="business" required /></label>
+        <label>Your name <input name="name" required /></label>
+        <label>Email <input name="email" type="email" required /></label>
+        <label>City <input name="city" required /></label>
+        <label>About how many dozen a week <input name="volume" /></label>
+        <label>Notes <textarea name="notes"></textarea></label>
+        <button class="btn" type="submit">Email the orders desk</button>
+        <p class="hint">Goes to {site.email.orders}. The old wholesale form lived on Shopify and didn’t come with the dump, so this opens your mail app instead of pretending to create an account.</p>
+      </form>
+    </div>
+  </section>
+</Base>
+<script define:vars={{ orders: site.email.orders }}>
+  const form = document.querySelector("#wholesale-form");
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const body = `Business: ${data.get("business")}\nCity: ${data.get("city")}\nVolume: ${data.get("volume")}\n\n${data.get("notes")}\n\n— ${data.get("name")}\n${data.get("email")}`;
+    window.location.href = `mailto:${orders}?subject=${encodeURIComponent("Wholesale — " + data.get("business"))}&body=${encodeURIComponent(body)}`;
+  });
+</script>

@@ -1,0 +1,33 @@
+---
+import Base from "../../layouts/Base.astro";
+import { flavors } from "../../data/site";
+const apples = flavors.filter((flavor) =>
+  ["apple-cider-fritter", "apple-butter", "apple-brandy-crumble"].includes(flavor.slug),
+);
+---
+
+<Base title="Apple Donuts Are Back" description="Apple Brandy Crumble, Apple Butter, and Apple Cider Fritter are back for fall at Big Booty.">
+  <header class="page-hero">
+    <div class="wrap">
+      <p class="kicker">October 16, 2026 · Jack Gebben</p>
+      <h1>Apple donuts are back.</h1>
+      <p class="lede">An apple a day is a pretty good excuse to eat a donut. From the boozy sweetness of Apple Brandy Crumble to the cozy richness of Apple Butter and the classic fall flavor of Apple Cider Fritter.</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="wrap" style="display:grid;gap:28px">
+      {apples.map((flavor) => (
+        <article class="split">
+          <img src={flavor.image} alt={flavor.name} />
+          <div>
+            <span class="tag">{flavor.vegan ? "Vegan" : flavor.style}</span>
+            <h2>{flavor.name}</h2>
+            <p>{flavor.blurb}</p>
+          </div>
+        </article>
+      ))}
+      <p>You’ll find all three in the shops this fall, next to the rest of the seasonal lineup. <a href="/menu">See the menu</a> or <a href="/locations">find a shop</a>.</p>
+      <p><a href="/blog/pear-lavender-fritter">Next: the pear-lavender fritter</a></p>
+    </div>
+  </section>
+</Base>

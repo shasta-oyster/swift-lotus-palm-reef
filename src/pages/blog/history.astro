@@ -1,0 +1,31 @@
+---
+import Base from "../../layouts/Base.astro";
+import { history, posts } from "../../data/site";
+const post = posts.find((item) => item.slug === "history");
+---
+
+<Base title="The History of Big Booty Donuts" description={post?.excerpt}>
+  <header class="page-hero">
+    <div class="wrap">
+      <p class="kicker">July 20, 2026</p>
+      <h1>The history of Big Booty Donuts</h1>
+      <p class="lede">From a home kitchen in Portland to a CBD chocolate fountain at Kim Kardashian’s baby shower, the launchpad at NASA, and pop-ups in Japan. One glaze at a time.</p>
+    </div>
+  </header>
+  <section class="section" style="padding-top:10px">
+    <div class="wrap" style="display:grid;grid-template-columns:1fr;gap:28px">
+      <img src="/images/baker.jpg" alt="A Big Booty baker working the fryer" style="width:100%;max-height:460px;object-fit:cover" />
+      <div class="timeline">
+        {history.map((entry) => (
+          <article class="year">
+            <div class="when">{entry.year}</div>
+            <h2>{entry.title}</h2>
+            <p>{entry.body}</p>
+          </article>
+        ))}
+      </div>
+      <p>Fourteen years, two countries, a rocket launch, a president, and more flavors than fit in the case. Thanks for being part of it.</p>
+      <p><a href="/blog">More from the blog</a></p>
+    </div>
+  </section>
+</Base>
